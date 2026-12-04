@@ -28,20 +28,6 @@ private const val DIRECTORY_URL =
 private const val PREFS_NAME = "warehouse_directory"
 private const val CACHE_KEY = "directory_json"
 
-private data class Warehouse(
-    val name: String,
-    val address: String,
-    val area: String,
-    val description: String,
-    val mapUrl: String,
-    val verified: Boolean,
-)
-
-private data class Directory(
-    val updatedAt: String,
-    val warehouses: List<Warehouse>,
-)
-
 class MainActivity : Activity() {
     private val worker = Executors.newSingleThreadExecutor()
     private lateinit var content: LinearLayout
@@ -147,37 +133,32 @@ class MainActivity : Activity() {
     private fun refreshDirectory() {
         setLoading(true)
         worker.execute {
-            try {
-                val json = downloadDirectory()
-                val directory = parseDirectory(json)
-                getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
-                    .edit()
-                    .putString(CACHE_KEY, json)
-                    .apply()
-                runOnUiThread {
-                    if (!isFinishing) showDirectory(directory, fromCache = false, warning = null)
-                }
-            } catch (error: Exception) {
-                val cachedJson = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
-                    .getString(CACHE_KEY, null)
-                val cachedDirectory = try {
-                    cachedJson?.let(::parseDirectory)
-                } catch (_: Exception) {
-                    null
-                }
-                runOnUiThread {
-                    if (isFinishing) return@runOnUiThread
-                    if (cachedDirectory != null) {
-                        showDirectory(
-                            cachedDirectory,
-                            fromCache = true,
-                            warning = "Nu s-a putut actualiza lista (${error.message ?: "eroare de rețea"}). Sunt afișate datele salvate.",
-                        )
-                    } else {
+            val preferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+            val result = loadDirectory(
+                download = {
+                    val json = downloadDirectory()
+                    val directory = parseDirectory(json)
+                    preferences.edit().putString(CACHE_KEY, json).apply()
+                    directory
+                },
+                readCache = {
+                    preferences.getString(CACHE_KEY, null)?.let(::parseDirectory)
+                },
+            )
+            runOnUiThread {
+                if (isFinishing) return@runOnUiThread
+                when (result) {
+                    is DirectoryLoadResult.Loaded -> {
+                        val warning = result.refreshError?.let { error ->
+                            "Nu s-a putut actualiza lista (${error.message ?: "eroare de rețea"}). Sunt afișate datele salvate."
+                        }
+                        showDirectory(result.directory, result.fromCache, warning)
+                    }
+                    is DirectoryLoadResult.Failed -> {
                         setLoading(false)
                         status.text = "Lista nu a putut fi încărcată."
                         showMessage(
-                            "Verifică conexiunea la internet și încearcă din nou. Detalii: ${error.message ?: "eroare necunoscută"}",
+                            "Verifică conexiunea la internet și încearcă din nou. Detalii: ${result.error.message ?: "eroare necunoscută"}",
                         )
                     }
                 }
