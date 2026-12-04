@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-04",
+  "warehouses": [
+    {
+      "name": "Materiale pentru cizmărie",
+      "address": "București și zona metropolitană",
+      "area": "București",
+      "description": "Căutare orientativă pentru depozite de materiale și furnituri pentru cizmărie. Confirmă telefonic adresa și programul înainte de deplasare.",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=materiale+cizmarie+Bucuresti",
+      "verified": false
+    },
+    {
+      "name": "Piele naturală și marochinărie",
+      "address": "București și zona metropolitană",
+      "area": "București",
+      "description": "Căutare orientativă pentru furnizori de piele naturală, căptușeli și materiale de marochinărie.",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=piele+naturala+marochinarie+Bucuresti",
+      "verified": false
+    },
+    {
+      "name": "Tălpi și accesorii pentru încălțăminte",
+      "address": "București și zona metropolitană",
+      "area": "București",
+      "description": "Căutare orientativă pentru tălpi, flecuri, adezivi și accesorii de reparat încălțăminte.",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=talpi+accesorii+incaltaminte+Bucuresti",
+      "verified": false
+    }
+  ]
+}
