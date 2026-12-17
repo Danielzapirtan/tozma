@@ -37,7 +37,7 @@ SEARCH_TERMS = (
     "materiale pentru pantofari",
     "producător distribuitor tălpi",
     "depozit marochinărie materiale",
-    "adezivi și materiale încălțămint"e,
+    "adezivi și materiale încălțămine",
 )
 
 AREAS = (
