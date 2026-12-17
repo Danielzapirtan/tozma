@@ -75,13 +75,6 @@ RELEVANCE_TERMS = (
     "furnizor",
 )
 
-RELEVANCE_TERMS = (
-        "talpi",
-        "flecuri",
-        "durocol",
-)
-
-
 def fold_text(value: str) -> str:
     decomposed = unicodedata.normalize("NFKD", value.casefold())
     return "".join(char for char in decomposed if not unicodedata.combining(char))
